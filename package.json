@@ -9,7 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@judah-silva/rnacanvas": "../../../RNACanvas/judah-silva-rnacanvas-0.0.8.tgz",
+    "@judah-silva/rnacanvas": "^0.0.10",
     "next": "15.5.9",
     "react": "^19.1.1",
     "react-dom": "^19.1.1"

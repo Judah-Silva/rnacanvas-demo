@@ -27,8 +27,8 @@ export default function CanvasViewer({ files }: ViewerProps) {
   }, [files])
 
   return (
-    <>
-    { (files?.length !== 0 && motifProps.length !== 0) && (
+    <div style={{ display: (files?.length !== 0 && motifProps.length !== 0) ? 'block' : 'none' }}>
+    {/* { (files?.length !== 0 && motifProps.length !== 0) && ( */}
       <Canvas
         motifProps={motifProps}
         rendererWidth={1920}
@@ -44,9 +44,20 @@ export default function CanvasViewer({ files }: ViewerProps) {
               console.log("Residue on click: ", e.pickedResidue)
             },
           } as CustomEventProps<Events.PointerEvent>,
+          {
+            eventType: Events.EventType.OBJECT_SELECTED,
+            callback: (e: Events.SelectionEvent) => {
+              if (e.type !== Events.EventType.OBJECT_SELECTED) return;
+
+              const { residue } = e;
+              if (!residue) return;
+
+              residue.colorResidue('#00FFFF', true);
+            },
+          } as CustomEventProps<Events.SelectionEvent>
         ]}
       />
-    )}
-    </>
+    {/* )} */}
+    </div>
   )
 }
